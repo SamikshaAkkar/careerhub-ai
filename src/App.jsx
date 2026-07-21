@@ -11,6 +11,7 @@ import Button from './components/Button'
 import Student from './components/Student'
 import JobCard from './components/JobCard'
 import EmployeeCard from './components/EmployeeCard'
+import ApplicationForm from './components/ApplicationForm'
 
 function App() {
   const [count, setCount] = useState(0);
@@ -229,6 +230,12 @@ function App() {
       >
         <Button />
       </section>
+
+      {/* Application form */}
+       <section style={{marginTop: "60px"}}>
+        <ApplicationForm />
+       </section>
+
 
       {/* Footer */}
       <section style={{ marginTop: "60px" }}>
