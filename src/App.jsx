@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
@@ -12,6 +12,7 @@ import Student from './components/Student'
 import JobCard from './components/JobCard'
 import EmployeeCard from './components/EmployeeCard'
 import ApplicationForm from './components/ApplicationForm'
+
 
 function App() {
   const [count, setCount] = useState(0);
@@ -51,6 +52,27 @@ function App() {
       salary:"7 LPA",
     }
   ];
+
+  {/*use effect: loading pg*/}
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    setTimeout(() => {
+      setLoading(false);
+    },2000);
+
+    {/*return () => clearTimeout(timer);*/}
+  },[]);
+
+  if (loading) {
+    return (
+      <div>
+        <h1>CareerHub AI 🚀</h1>
+        <h2>Loading Jobs...</h2>
+      </div>
+    );
+  }
+
+
 
   return (
     <>
