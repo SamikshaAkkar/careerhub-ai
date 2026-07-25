@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 
 import "./App.css";
 
@@ -12,15 +12,17 @@ import Apply from "./pages/Apply";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import JobDetails from "./pages/JobDetails";
-import { useState, useEffect, useContext } from "react";
+import { useContext } from "react";
 import ThemeContext from "./context/ThemeContext";
 import SavedJobs from "./pages/SavedJobs";
 
 
+
 function App() {
   const { theme } = useContext(ThemeContext);
+  
   return (
-    <BrowserRouter>
+    
       <div
         style={{
            backgroundColor:
@@ -85,10 +87,11 @@ function App() {
           />
         </Routes>
 
+
         {/* Footer */}
         <Footer />
       </div>
-    </BrowserRouter>
+    
   );
 }
 

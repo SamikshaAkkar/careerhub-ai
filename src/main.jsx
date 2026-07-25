@@ -5,9 +5,11 @@ import App from './App.jsx'
 import { UserProvider } from './context/UserContext.jsx'
 import { ThemeProvider } from './context/ThemeContext.jsx'
 import { SavedJobsProvider } from './context/SavedJobsContext.jsx'
+import { BrowserRouter } from 'react-router-dom'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
+    <BrowserRouter>
     <UserProvider>
       <ThemeProvider>
         <SavedJobsProvider>
@@ -15,6 +17,7 @@ createRoot(document.getElementById('root')).render(
         </SavedJobsProvider>
       </ThemeProvider>  
     </UserProvider>
+    </BrowserRouter>
   </StrictMode>,
 );
 

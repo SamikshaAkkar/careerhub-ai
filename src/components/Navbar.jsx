@@ -18,7 +18,7 @@ function Navbar() {
     <nav>
       <h2>CareerHub AI 🚀</h2>
 
-      <p>Hello {user.name}</p>
+      <p>Hello {user?.name}</p>
 
       <p>
         ❤️ Saved Jobs ({savedJobs.length})

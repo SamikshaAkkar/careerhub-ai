@@ -1,4 +1,89 @@
-import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import useFetch from "../hooks/useFetch";
+
+function Jobs() {
+  const navigate = useNavigate();
+
+  const {
+    data: jobs,
+    loading,
+    error,
+  } = useFetch(
+    "https://jsonplaceholder.typicode.com/posts"
+  );
+
+  if (loading) {
+    return <h2>Loading Jobs...</h2>;
+  }
+
+  if (error) {
+    return <h2>Error: {error}</h2>;
+  }
+
+  return (
+    <div>
+      <h1>Available Jobs</h1>
+
+      {jobs.map((job) => (
+        <div
+          key={job.id}
+          style={{
+            border: "1px solid gray",
+            padding: "20px",
+            margin: "20px auto",
+            maxWidth: "600px",
+            borderRadius: "10px",
+          }}
+        >
+          <h2>
+            {job.id === 1
+              ? "React Developer"
+              : job.id === 2
+              ? "Java Developer"
+              : `Developer Job ${job.id}`}
+          </h2>
+
+          <p>
+            <strong>Company:</strong> Google
+          </p>
+
+          <p>
+            <strong>Salary:</strong> $12 LPA
+          </p>
+
+          <p>
+            <strong>Location:</strong> Pune
+          </p>
+
+          <button
+            onClick={() => navigate(`/jobs/${job.id}`)}
+          >
+            View Details
+          </button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default Jobs;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{/*import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 function Jobs() {
@@ -45,12 +130,11 @@ function Jobs() {
   const filteredJobs = jobs.filter((job) =>
     job.title.toLowerCase().includes(search.toLowerCase())
   );
-
   return (
     <div style={{ padding: "30px" }}>
       <h1 style={{ textAlign: "center" }}>Available Jobs</h1>
 
-      {/* Search */}
+      * Search *
       <div style={{ textAlign: "center", margin: "30px" }}>
         <input
           type="text"
@@ -66,7 +150,7 @@ function Jobs() {
         />
       </div>
 
-      {/* Job Cards */}
+      * Job Cards *
       <div
         style={{
           display: "flex",
@@ -104,7 +188,7 @@ function Jobs() {
                 <strong>Location:</strong> {job.location}
               </p>
 
-              {/* View Details Button */}
+              * View Details Button *
               <button
                 onClick={() => navigate(`/jobs/${job.id}`)}
                 style={{
@@ -124,4 +208,4 @@ function Jobs() {
   );
 }
 
-export default Jobs;
+export default Jobs;*/}

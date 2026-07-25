@@ -2,7 +2,6 @@ import { useLocation, useNavigate } from "react-router-dom";
 
 function Apply() {
   const location = useLocation();
-
   const navigate = useNavigate();
 
   const job = location.state;
@@ -10,12 +9,11 @@ function Apply() {
   return (
     <div
       style={{
-        maxWidth: "600px",
+        maxWidth: "700px",
         margin: "40px auto",
         padding: "30px",
-        textAlign: "center",
         border: "1px solid gray",
-        borderRadius: "15px",
+        borderRadius: "10px",
       }}
     >
       <h1>Job Application</h1>
@@ -24,7 +22,7 @@ function Apply() {
         <>
           <h2>Applying For:</h2>
 
-          <h1>{job.title}</h1>
+          <h3>{job.title}</h3>
 
           <p>
             <strong>Company:</strong> {job.company}
@@ -37,17 +35,32 @@ function Apply() {
           <p>
             <strong>Location:</strong> {job.location}
           </p>
+
+          <button
+            onClick={() => {
+              alert("Application Submitted Successfully!");
+            }}
+          >
+            Submit Application
+          </button>
         </>
       ) : (
-        <p>No job selected.</p>
+        <>
+          <p>No job selected.</p>
+
+          <button
+            onClick={() => navigate("/jobs")}
+          >
+            Go to Jobs
+          </button>
+        </>
       )}
+
+      <br />
+      <br />
 
       <button
         onClick={() => navigate(-1)}
-        style={{
-          padding: "10px 20px",
-          cursor: "pointer",
-        }}
       >
         Back
       </button>
@@ -56,7 +69,6 @@ function Apply() {
 }
 
 export default Apply;
-
 
 
 

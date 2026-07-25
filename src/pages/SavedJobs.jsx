@@ -1,12 +1,25 @@
-import { useContext } from "react";
-import SavedJobsContext from "../context/SavedJobsContext";
+import useLocalStorage from "../hooks/useLocalStorage";
 
 function SavedJobs() {
 
-  const {
+  const [
     savedJobs,
-    removeJob
-  } = useContext(SavedJobsContext);
+    setSavedJobs
+  ] = useLocalStorage(
+    "savedJobs",
+    []
+  );
+
+
+  const removeJob = (jobId) => {
+
+    setSavedJobs(
+      savedJobs.filter(
+        (job) => job.id !== jobId
+      )
+    );
+
+  };
 
   return (
     <div>
@@ -50,3 +63,22 @@ function SavedJobs() {
 }
 
 export default SavedJobs;
+
+
+
+
+
+
+
+
+
+
+{/*import { useContext } from "react";
+import SavedJobsContext from "../context/SavedJobsContext";
+
+function SavedJobs() {
+
+  const {
+    savedJobs,
+    removeJob
+  } = useContext(SavedJobsContext);*/}
