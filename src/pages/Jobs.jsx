@@ -1,5 +1,226 @@
-import { useNavigate } from "react-router-dom";
+import {
+  useRef,
+  useCallback,
+  useEffect,
+  useState,
+} from "react";
+
+import JobCard from "../components/JobCard";
+
+function Jobs() {
+
+  // Stores what the user types in the search box
+  const [search, setSearch] = useState("");
+
+  // Creates a reference to the search input
+  const searchRef = useRef(null);
+
+  // Automatically focus the search box
+  // when the Jobs page opens
+  useEffect(() => {
+    if (searchRef.current) {
+      searchRef.current.focus();
+    }
+  }, []);
+
+  // Search function
+  // useCallback remembers this function
+  const handleSearch = useCallback((event) => {
+    setSearch(event.target.value);
+  }, []);
+
+
+  // Our job data
+  const jobs = [
+    {
+      id: 1,
+      title: "React Developer",
+      company: "TCS",
+      location: "Pune",
+      salary: "6 LPA",
+    },
+    {
+      id: 2,
+      title: "Java Developer",
+      company: "Infosys",
+      location: "Bangalore",
+      salary: "7 LPA",
+    },
+    {
+      id: 3,
+      title: "Frontend Developer",
+      company: "Accenture",
+      location: "Hyderabad",
+      salary: "8 LPA",
+    },
+  ];
+
+
+  // Filter jobs based on search
+  const filteredJobs = jobs.filter((job) =>
+    job.title
+      .toLowerCase()
+      .includes(search.toLowerCase())
+  );
+
+
+  return (
+    <div style={{ padding: "30px" }}>
+
+      {/* Page Heading */}
+
+      <h1>Available Jobs</h1>
+
+
+      {/* Search Bar */}
+
+      <div style={{ marginTop: "20px" }}>
+
+        <input
+          ref={searchRef}
+          type="text"
+          placeholder="Search Jobs..."
+          value={search}
+          onChange={handleSearch}
+          style={{
+            width: "300px",
+            padding: "12px",
+            fontSize: "16px",
+            borderRadius: "8px",
+            border: "1px solid gray",
+          }}
+        />
+
+      </div>
+
+
+      {/* Search Result */}
+
+      <p>
+        You searched for:{" "}
+        <strong>{search}</strong>
+      </p>
+
+
+      {/* Job Cards */}
+
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "20px",
+          marginTop: "30px",
+        }}
+      >
+
+        {filteredJobs.length === 0 ? (
+
+          <p>
+            No jobs found.
+          </p>
+
+        ) : (
+
+          filteredJobs.map((job) => (
+
+            <JobCard
+              key={job.id}
+              id={job.id}
+              title={job.title}
+              company={job.company}
+              location={job.location}
+              salary={job.salary}
+            />
+
+          ))
+
+        )}
+
+      </div>
+
+    </div>
+  );
+}
+
+export default Jobs;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{/*import { useNavigate } from "react-router-dom";
 import useFetch from "../hooks/useFetch";
+
 
 function Jobs() {
   const navigate = useNavigate();
@@ -67,7 +288,7 @@ function Jobs() {
 }
 
 export default Jobs;
-
+*/}
 
 
 
