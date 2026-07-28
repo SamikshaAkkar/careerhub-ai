@@ -1,47 +1,153 @@
 import { NavLink } from "react-router-dom";
-import { useContext } from "react";
-import UserContext from "../context/UserContext";
-import ThemeContext from "../context/ThemeContext";
-import SavedJobsContext from "../context/SavedJobsContext";
+import { useSelector, useDispatch } from "react-redux";
+
+import { logout } from "../features/user/userSlice";
+import { toggleTheme } from "../features/theme/themeSlice";
 
 function Navbar() {
-    const { user } = useContext(UserContext);
-    const {
-        theme, toggleTheme
-    } = useContext(ThemeContext);
 
-    const {
-    savedJobs
-  } =  useContext(SavedJobsContext);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+
+  // Get user from Redux
+  const user = useSelector(
+    (state) => state.user
+  );
+
+  // Get saved jobs from Redux
+  const savedJobs = useSelector(
+    (state) => state.savedJobs.savedJobs
+  );
+
+  // Get theme from Redux
+  const theme = useSelector(
+    (state) => state.theme.theme
+  );
+
+   const handleLogout = () => {
+
+    // Remove user from Redux
+    dispatch(logout());
+
+    // Navigate to Home page
+    navigate("/");
+
+  };
+
 
   return (
     <nav>
+
       <h2>CareerHub AI 🚀</h2>
 
-      <p>Hello {user?.name}</p>
+
+      {/* User Information */}
+
+      {user.isLoggedIn ? (
+
+        <div>
+
+          <p>
+            Hello {user.name}
+          </p>
+
+          <p>
+            Role: {user.role}
+          </p>
+
+          <button
+            onClick={() =>
+              (handlelogout())
+            }
+          >
+            Logout
+          </button>
+
+        </div>
+
+      ) : (
+      <div>
+        <p>
+          Not Logged In
+        </p>
+
+      
+
+      {/* Login Button */}
+
+          <button
+            onClick={() =>
+              navigate("/login")
+            }
+          >
+            Login
+          </button>
+
+        </div>
+
+      )}
+
+
+
+      {/* Saved Jobs */}
+
+      <NavLink to="/saved-jobs">
+
+        ❤️ Saved Jobs ({savedJobs.length})
+
+      </NavLink>
+
+
+      {/* Theme */}
 
       <p>
-        ❤️ Saved Jobs ({savedJobs.length})
+        Current Theme: {theme}
       </p>
 
-      <p>Current Theme: {theme}</p>
-      <button onClick={toggleTheme}>
+      <button
+        onClick={() =>
+          dispatch(toggleTheme())
+        }
+      >
+
         {theme === "light"
-        ?"🌙 Dark Mode"
-        : "☀️ Light Mode"}
+          ? "🌙 Dark Mode"
+          : "☀️ Light Mode"}
+
       </button>
 
-      <NavLink to="/">Home</NavLink>{" | "}
 
-      <NavLink to="/jobs">Jobs</NavLink>{" | "}
+      {/* Navigation */}
 
-      <NavLink to="/companies">Companies</NavLink>{" | "}
+      <div>
 
-      <NavLink to="/apply">Apply</NavLink>{" | "}
+        <NavLink to="/">
+          Home
+        </NavLink>{" | "}
 
-      <NavLink to="/about">About</NavLink>{" | "}
+        <NavLink to="/jobs">
+          Jobs
+        </NavLink>{" | "}
 
-      <NavLink to="/contact">Contact</NavLink>
+        <NavLink to="/companies">
+          Companies
+        </NavLink>{" | "}
+
+        <NavLink to="/saved-jobs">
+          Saved Jobs
+        </NavLink>{" | "}
+
+        <NavLink to="/about">
+          About
+        </NavLink>{" | "}
+
+        <NavLink to="/contact">
+          Contact
+        </NavLink>
+
+      </div>
+
     </nav>
   );
 }
@@ -55,7 +161,7 @@ export default Navbar;
 
 
 
-/* import { NavLink } from "react-router-dom";
+ /*import { NavLink } from "react-router-dom";
 
 function Navbar() {
   return (

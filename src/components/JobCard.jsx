@@ -1,5 +1,126 @@
-import React from "react";
+import { useContext } from "react";
+import SavedJobsContext from "../context/SavedJobsContext";
+import { useDispatch, useSelector } from "react-redux";
+import { saveJob } from "../features/savedJobs/savedJobsSlice";
+function JobCard({
+    id,
+    title,
+    company,
+    location,
+    salary,
+}){
+    {/*const {
+    saveJob,
+    savedJobs
+  } = useContext(SavedJobsContext);*/}
+
+  const dispatch = useDispatch();
+
+const savedJobs = useSelector(
+  (state) => state.savedJobs.savedJobs
+);
+
+
+  const isSaved = savedJobs.some(
+  (savedJob) => savedJob.id === id
+);
+    return(
+        <div>
+            <h2>{title}</h2>
+            <p>{company}</p>
+            <p>{location}</p>
+            <p>{salary}</p>
+            <button
+        onClick={() =>
+          dispatch(saveJob({
+            id,
+            title,
+            company,
+            location,
+            salary
+          }))
+        }
+      >
+        {isSaved
+          ? "❤️ Saved"
+          : "🤍 Save Job"}
+      </button>
+
+        </div>
+    );
+}
+
+export default JobCard;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{/*import React from "react";
 import { useNavigate } from "react-router-dom";
+
 
 function JobCard({
   id,
@@ -59,7 +180,7 @@ function JobCard({
   );
 }
 
-export default React.memo(JobCard);
+export default React.memo(JobCard);*/}
 
 
 
@@ -97,48 +218,3 @@ export default React.memo(JobCard);
 
 
 
-{/*import { useContext } from "react";
-import SavedJobsContext from "../context/SavedJobsContext";
-
-function JobCard({
-    title,
-    company,
-    location,
-    salary,
-}){
-    const {
-    saveJob,
-    savedJobs
-  } = useContext(SavedJobsContext);
-
-  const isSaved = savedJobs.some(
-    (job) => job.id === id
-  );
-    return(
-        <div>
-            <h2>{title}</h2>
-            <p>{company}</p>
-            <p>{location}</p>
-            <p>{salary}</p>
-            <button
-        onClick={() =>
-          saveJob({
-            id,
-            title,
-            company,
-            location,
-            salary
-          })
-        }
-      >
-        {isSaved
-          ? "❤️ Saved"
-          : "🤍 Save Job"}
-      </button>
-
-        </div>
-    );
-}
-
-export default JobCard;
-*/}

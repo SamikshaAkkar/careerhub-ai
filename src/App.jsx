@@ -1,4 +1,186 @@
+import { useSelector } from "react-redux";
 import { Routes, Route } from "react-router-dom";
+
+import "./App.css";
+
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+
+import Home from "./pages/Home";
+import Jobs from "./pages/Jobs";
+import Companies from "./pages/Companies";
+import Apply from "./pages/Apply";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+import JobDetails from "./pages/JobDetails";
+import SavedJobs from "./pages/SavedJobs";
+import Login from "./pages/Login";
+
+function App() {
+
+  // Get current user from Redux
+  const user = useSelector(
+    (state) => state.user
+  );
+
+  // Get current theme from Redux
+  const theme = useSelector(
+    (state) => state.theme.theme
+  );
+
+  return (
+    <div
+      style={{
+        backgroundColor:
+          theme === "light"
+            ? "#f5f5f5"
+            : "#1e1e1e",
+
+        color:
+          theme === "light"
+            ? "#222"
+            : "#fff",
+
+        minHeight: "100vh",
+      }}
+    >
+
+      {/* Navbar */}
+      <Navbar />
+
+
+      {/* Welcome Message */}
+
+      <div
+        style={{
+          textAlign: "center",
+          padding: "20px",
+        }}
+      >
+
+        {user.isLoggedIn ? (
+          <h2>
+            Welcome {user.name} 👋
+          </h2>
+        ) : (
+          <h2>
+            Please Login
+          </h2>
+        )}
+
+      </div>
+
+
+      {/* All Application Pages */}
+
+      <Routes>
+
+        {/* Home */}
+        <Route
+          path="/"
+          element={<Home />}
+        />
+
+        {/* Jobs */}
+        <Route
+          path="/jobs"
+          element={<Jobs />}
+        />
+
+        {/* Job Details */}
+        <Route
+          path="/jobs/:id"
+          element={<JobDetails />}
+        />
+
+        {/* Saved Jobs */}
+        <Route
+          path="/saved-jobs"
+          element={<SavedJobs />}
+        />
+
+        {/* Companies */}
+        <Route
+          path="/companies"
+          element={<Companies />}
+        />
+
+        {/* Apply */}
+        <Route
+          path="/apply"
+          element={<Apply />}
+        />
+
+        {/* About */}
+        <Route
+          path="/about"
+          element={<About />}
+        />
+
+        {/* Contact */}
+        <Route
+          path="/contact"
+          element={<Contact />}
+        />
+
+        {/* Login */}
+        <Route
+          path="/login"
+          element={<Login />}
+        />
+
+      </Routes>
+
+
+      {/* Footer */}
+
+      <Footer />
+
+    </div>
+  );
+}
+
+export default App;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{/*import { Routes, Route } from "react-router-dom";
 
 import "./App.css";
 
@@ -40,10 +222,10 @@ function App() {
     padding: "30px",
         }}
       >
-        {/* Navbar */}
+        //  Navbar //
         <Navbar />
 
-        {/* Pages */}
+        // Pages //
         <Routes>
           <Route
             path="/"
@@ -55,7 +237,7 @@ function App() {
             element={<Jobs />}
           />
 
-          {/* Dynamic Job Details Route */}
+          // Dynamic Job Details Route //
         <Route
           path="/jobs/:id"
           element={<JobDetails />}
@@ -88,7 +270,7 @@ function App() {
         </Routes>
 
 
-        {/* Footer */}
+        // Footer //
         <Footer />
       </div>
     
@@ -96,3 +278,4 @@ function App() {
 }
 
 export default App;
+*/}

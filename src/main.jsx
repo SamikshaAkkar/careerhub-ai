@@ -6,6 +6,8 @@ import { UserProvider } from './context/UserContext.jsx'
 import { ThemeProvider } from './context/ThemeContext.jsx'
 import { SavedJobsProvider } from './context/SavedJobsContext.jsx'
 import { BrowserRouter } from 'react-router-dom'
+import { Provider} from 'react-redux'
+import store from './app/store.js'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -13,7 +15,9 @@ createRoot(document.getElementById('root')).render(
     <UserProvider>
       <ThemeProvider>
         <SavedJobsProvider>
+          <Provider store={store}>
            <App />
+          </Provider> 
         </SavedJobsProvider>
       </ThemeProvider>  
     </UserProvider>
