@@ -15,6 +15,9 @@ import Contact from "./pages/Contact";
 import JobDetails from "./pages/JobDetails";
 import SavedJobs from "./pages/SavedJobs";
 import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+import Dashboard from "./pages/Dashboard";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
 
@@ -105,6 +108,25 @@ function App() {
           element={<Companies />}
         />
 
+        <Route
+    path="/login"
+    element={<Login />}
+  />
+
+  <Route
+    path="/signup"
+    element={<Signup />}
+  />
+
+  <Route
+    path="/dashboard"
+    element={
+      <ProtectedRoute>
+        <Dashboard />
+      </ProtectedRoute>
+    }
+  />
+
         {/* Apply */}
         <Route
           path="/apply"
@@ -123,12 +145,7 @@ function App() {
           element={<Contact />}
         />
 
-        {/* Login */}
-        <Route
-          path="/login"
-          element={<Login />}
-        />
-
+        
       </Routes>
 
 

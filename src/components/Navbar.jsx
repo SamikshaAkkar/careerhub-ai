@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 
 import { logout } from "../features/user/userSlice";
@@ -9,8 +9,7 @@ function Navbar() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-
-  // Get user from Redux
+  // Get user information from Redux
   const user = useSelector(
     (state) => state.user
   );
@@ -25,7 +24,9 @@ function Navbar() {
     (state) => state.theme.theme
   );
 
-   const handleLogout = () => {
+
+  // Logout function
+  const handleLogout = () => {
 
     // Remove user from Redux
     dispatch(logout());
@@ -37,9 +38,19 @@ function Navbar() {
 
 
   return (
-    <nav>
 
-      <h2>CareerHub AI 🚀</h2>
+    <nav
+      style={{
+        textAlign: "center",
+        padding: "20px",
+      }}
+    >
+
+      {/* Website Name */}
+
+      <h2>
+        CareerHub AI 🚀
+      </h2>
 
 
       {/* User Information */}
@@ -49,17 +60,18 @@ function Navbar() {
         <div>
 
           <p>
-            Hello {user.name}
+            Hello {user.name} 👋
           </p>
 
           <p>
             Role: {user.role}
           </p>
 
+
+          {/* Logout Button */}
+
           <button
-            onClick={() =>
-              (handlelogout())
-            }
+            onClick={handleLogout}
           >
             Logout
           </button>
@@ -67,14 +79,15 @@ function Navbar() {
         </div>
 
       ) : (
-      <div>
-        <p>
-          Not Logged In
-        </p>
 
-      
+        <div>
 
-      {/* Login Button */}
+          <p>
+            You are not logged in
+          </p>
+
+
+          {/* Login Button */}
 
           <button
             onClick={() =>
@@ -89,14 +102,17 @@ function Navbar() {
       )}
 
 
-
       {/* Saved Jobs */}
 
-      <NavLink to="/saved-jobs">
+      <p>
 
-        ❤️ Saved Jobs ({savedJobs.length})
+        <NavLink to="/saved-jobs">
 
-      </NavLink>
+          ❤️ Saved Jobs ({savedJobs.length})
+
+        </NavLink>
+
+      </p>
 
 
       {/* Theme */}
@@ -104,6 +120,7 @@ function Navbar() {
       <p>
         Current Theme: {theme}
       </p>
+
 
       <button
         onClick={() =>
@@ -118,29 +135,61 @@ function Navbar() {
       </button>
 
 
-      {/* Navigation */}
+      {/* Navigation Links */}
 
-      <div>
+      <div
+        style={{
+          marginTop: "15px",
+        }}
+      >
 
         <NavLink to="/">
           Home
-        </NavLink>{" | "}
+        </NavLink>
+
+        {" | "}
 
         <NavLink to="/jobs">
           Jobs
-        </NavLink>{" | "}
+        </NavLink>
+
+        {" | "}
 
         <NavLink to="/companies">
           Companies
-        </NavLink>{" | "}
+        </NavLink>
+
+        {" | "}
 
         <NavLink to="/saved-jobs">
           Saved Jobs
-        </NavLink>{" | "}
+        </NavLink>
+
+         {" | "}
+
+        <NavLink to="/login">
+             Login
+         </NavLink>
+
+          {" | "}
+
+          <NavLink to="/signup">
+             Signup
+           </NavLink>
+
+             {" | "}
+
+           <NavLink to="/dashboard">
+              Dashboard
+             </NavLink>
+
+              {" | "}
 
         <NavLink to="/about">
           About
-        </NavLink>{" | "}
+        </NavLink>
+
+        {" | "}
 
         <NavLink to="/contact">
           Contact
@@ -149,6 +198,7 @@ function Navbar() {
       </div>
 
     </nav>
+
   );
 }
 
