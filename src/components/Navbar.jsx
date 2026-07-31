@@ -167,6 +167,11 @@ function Navbar() {
 
          {" | "}
 
+         <NavLink to="/posts">
+            Posts
+          </NavLink>
+          {" | "}
+
         <NavLink to="/login">
              Login
          </NavLink>

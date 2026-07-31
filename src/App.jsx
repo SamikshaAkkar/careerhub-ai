@@ -18,6 +18,7 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
+import Posts from "./pages/Posts";
 
 function App() {
 
@@ -101,6 +102,11 @@ function App() {
           path="/saved-jobs"
           element={<SavedJobs />}
         />
+
+        <Route
+            path="/posts"
+            element={<Posts />}
+          />
 
         {/* Companies */}
         <Route
